@@ -35,6 +35,8 @@ or a night theme on a radio.
 | `admin1` | states, provinces, *län*, oblasts... | OSM `admin_level=4` (per country, as OSM tags it) |
 | `coast` | land outline, to clip boundaries to land for display | OSM land polygons |
 | `labels` | a point and a name per feature, for placing text | computed (pole of inaccessibility) |
+| `protected_areas` | national parks, nature reserves, protected areas (POTA, WWFF, Natura 2000) | OSM `boundary=protected_area`, `boundary=national_park`, `leisure=nature_reserve`: see [docs/programmes.md](docs/programmes.md) |
+| `places` | bunkers, lighthouses, castles, mills, towers, peaks (WWBOTA, LH, WCA, MOTA, TOTA, SOTA) | OSM points and outlines, see [docs/programmes.md](docs/programmes.md) |
 | `grid` | Maidenhead fields and squares (optional) | **computed, not stored**: see below |
 
 ### The Maidenhead grid is computed, not stored
@@ -89,7 +91,8 @@ cty.dat (test oracle only) ─────┴─► tests
 
 Tools (all open source, run on a PC or in CI, never on a device): `osmium` for extracts, `mapshaper` or GEOS for
 topology and simplification, `tippecanoe` and `pmtiles` for the tiles. Releases are versioned and checksummed, so a
-consumer pins an exact version.
+consumer pins an exact version. See [docs/pipeline.md](docs/pipeline.md): GitHub Actions, Geofabrik extracts in a
+matrix, a tested release once a month.
 
 ## Tests
 
@@ -139,6 +142,8 @@ WWROF for its blessing before a first release. *(This is not legal advice.)*
 
 - [docs/compact-format.md](docs/compact-format.md): the compact binary for small devices (draft)
 - [docs/grid.md](docs/grid.md): the Maidenhead grid, computed in the client (draft)
+- [docs/programmes.md](docs/programmes.md): activation programmes, what OSM has, and how areas are joined to references (draft)
+- [docs/pipeline.md](docs/pipeline.md): the build in GitHub Actions and the monthly releases (draft)
 
 ---
 

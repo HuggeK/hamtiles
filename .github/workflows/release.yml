@@ -1,0 +1,39 @@
+# Monthly build and release (skeleton): see docs/pipeline.md.
+# For now it is started by hand only, and every step just prints what it will do.
+name: release
+
+on:
+  workflow_dispatch:
+  # Switched on when the pipeline exists (the 1st of each month, 03:00 UTC):
+  # schedule:
+  #   - cron: "0 3 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    strategy:
+      fail-fast: true
+      matrix:
+        # A first small set to prove the pipeline; the world comes later
+        region: [europe/sweden, europe/norway, europe/finland]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Plan
+        run: |
+          echo "Region: ${{ matrix.region }}"
+          echo "Will: download the Geofabrik extract, check its MD5, record its replication timestamp,"
+          echo "      osmium tags-filter the layers of docs/programmes.md and the boundaries,"
+          echo "      write FlatGeobuf per layer and upload it as an artifact."
+
+  build:
+    needs: extract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Plan
+        run: |
+          echo "Will: merge the regions, build zones from zones/*.yaml, make the topology,"
+          echo "      simplify per level of detail, write .pmtiles, .htb and .fgb."
+          echo "Then test: zones tile the globe, the cty.dat oracle, valid geometry, golden files."
+          echo "A release (tag YYYY.MM, SHA256SUMS, ATTRIBUTION) follows only when every test passes."
